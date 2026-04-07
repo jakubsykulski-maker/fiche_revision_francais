@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Français — Fiche de révision</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --card2: #222633;
+  --blue: #60a5fa;
+  --purple: #a78bfa;
+  --green: #34d399;
+  --orange: #fb923c;
+  --red: #f87171;
+  --teal: #2dd4bf;
+  --yellow: #fbbf24;
+  --text: #e2e8f0;
+  --dim: #94a3b8;
+  --border: #334155;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-bottom: 80px;
+}
+
+.tabs {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  background: #111318; border-bottom: 1px solid var(--border);
+  -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 12px 16px;
+  font-size: 13px; font-weight: 600;
+  color: var(--dim); border: none; background: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer; white-space: nowrap;
+}
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+.page { display: none; padding: 12px; }
+.page.active { display: block; }
+
+.section {
+  background: var(--card);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.section-head {
+  padding: 12px 16px;
+  font-weight: 700; font-size: 14px;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.section-head .arrow { transition: transform 0.2s; font-size: 12px; color: var(--dim); }
+.section.open .arrow { transform: rotate(90deg); }
+.section-body { display: none; padding: 0 12px 12px; }
+.section.open .section-body { display: block; }
+
+.sh-blue .section-head { background: #1e3a5f; color: var(--blue); }
+.sh-purple .section-head { background: #2d1f5e; color: var(--purple); }
+.sh-green .section-head { background: #1a3a2a; color: var(--green); }
+.sh-orange .section-head { background: #3d2a1a; color: var(--orange); }
+.sh-teal .section-head { background: #1a3a3a; color: var(--teal); }
+.sh-red .section-head { background: #3d1a1a; color: var(--red); }
+
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px; margin: 8px 0;
+}
+th {
+  text-align: left; padding: 6px 8px;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--dim); border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #1e2130;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: var(--card2); }
+
+.fr { color: var(--blue); font-weight: 600; }
+.ex { color: var(--dim); font-style: italic; }
+.hl { color: var(--orange); font-weight: 700; }
+.gr { color: var(--green); }
+.pp { color: var(--purple); font-weight: 600; }
+
+.tip {
+  background: #1a2e1a; border-left: 3px solid var(--green);
+  padding: 8px 12px; margin: 8px 0; border-radius: 0 8px 8px 0;
+  font-size: 13px; color: var(--green);
+}
+.warn {
+  background: #2e1a1a; border-left: 3px solid var(--red);
+  padding: 8px 12px; margin: 8px 0; border-radius: 0 8px 8px 0;
+  font-size: 13px; color: var(--red);
+}
+.note {
+  background: #2a2a1a; border-left: 3px solid var(--orange);
+  padding: 8px 12px; margin: 8px 0; border-radius: 0 8px 8px 0;
+  font-size: 13px; color: var(--orange);
+}
+
+.conj-grid {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 2px 12px; font-size: 13px; margin: 8px 0;
+}
+.conj-grid .person { color: var(--dim); font-weight: 600; }
+.conj-grid .form { color: var(--blue); }
+
+.tag {
+  display: inline-block; padding: 2px 8px;
+  border-radius: 4px; font-size: 11px;
+  font-weight: 700; margin: 2px;
+}
+.tag-blue { background: #1e3a5f; color: var(--blue); }
+.tag-green { background: #1a3a2a; color: var(--green); }
+.tag-orange { background: #3d2a1a; color: var(--orange); }
+.tag-purple { background: #2d1f5e; color: var(--purple); }
+.tag-red { background: #3d1a1a; color: var(--red); }
+
+h3 { font-size: 13px; color: var(--yellow); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.email-box {
+  background: var(--card2); border-radius: 8px;
+  padding: 12px; margin: 8px 0; font-size: 13px;
+  border: 1px solid var(--border);
+  font-style: italic; color: var(--dim);
+}
+.email-box b { color: var(--text); font-style: normal; }
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <button class="tab active" onclick="show(0)">⏱ Les temps</button>
+  <button class="tab" onclick="show(1)">🔄 PC vs Imp.</button>
+  <button class="tab" onclick="show(2)">✉️ Email</button>
+  <button class="tab" onclick="show(3)">💬 Opinion</button>
+  <button class="tab" onclick="show(4)">🔤 Pronoms</button>
+  <button class="tab" onclick="show(5)">⚡ Autres</button>
+</div>
+
+<!-- ==================== TAB 0: LES TEMPS ==================== -->
+<div class="page active" id="p0">
+
+<div class="section sh-blue open">
+<div class="section-head" onclick="toggle(this)">LE PASSÉ COMPOSÉ — action, événement <span class="arrow">▶</span></div>
+<div class="section-body">
+<h3>Formation : AVOIR / ÊTRE + participe passé</h3>
+<table>
+<tr><th>Sujet</th><th>parler</th><th>finir</th><th>vendre</th></tr>
+<tr><td>j'</td><td class="fr">ai parlé</td><td class="fr">ai fini</td><td class="fr">ai vendu</td></tr>
+<tr><td>tu</td><td class="fr">as parlé</td><td class="fr">as fini</td><td class="fr">as vendu</td></tr>
+<tr><td>il/elle/on</td><td class="fr">a parlé</td><td class="fr">a fini</td><td class="fr">a vendu</td></tr>
+<tr><td>nous</td><td class="fr">avons parlé</td><td class="fr">avons fini</td><td class="fr">avons vendu</td></tr>
+<tr><td>vous</td><td class="fr">avez parlé</td><td class="fr">avez fini</td><td class="fr">avez vendu</td></tr>
+<tr><td>ils/elles</td><td class="fr">ont parlé</td><td class="fr">ont fini</td><td class="fr">ont vendu</td></tr>
+</table>
+
+<h3>Participes passés irréguliers</h3>
+<table>
+<tr><td class="fr">avoir → eu</td><td class="fr">être → été</td><td class="fr">faire → fait</td></tr>
+<tr><td class="fr">voir → vu</td><td class="fr">lire → lu</td><td class="fr">boire → bu</td></tr>
+<tr><td class="fr">savoir → su</td><td class="fr">devoir → dû</td><td class="fr">pouvoir → pu</td></tr>
+<tr><td class="fr">vouloir → voulu</td><td class="fr">venir → venu</td><td class="fr">connaître → connu</td></tr>
+<tr><td class="fr">prendre → pris</td><td class="fr">mettre → mis</td><td class="fr">dire → dit</td></tr>
+<tr><td class="fr">écrire → écrit</td><td class="fr">ouvrir → ouvert</td><td class="fr">offrir → offert</td></tr>
+</table>
+
+<h3>P.C. avec ÊTRE — DR MRS VANDERTRAMP</h3>
+<table>
+<tr><th>Verbe</th><th>Exemple</th></tr>
+<tr><td>Devenir / Revenir</td><td class="fr">Elle est deven<b>ue</b> médecin. Il est revenu.</td></tr>
+<tr><td>Monter / Rester</td><td class="fr">Elle est monté<b>e</b>. Je suis resté(e).</td></tr>
+<tr><td>Sortir / Venir</td><td class="fr">Elles sont sorti<b>es</b>. Il est venu.</td></tr>
+<tr><td>Aller / Naître</td><td class="fr">Nous sommes allé(e)s. Elle est née.</td></tr>
+<tr><td>Descendre / Entrer</td><td class="fr">Il est descendu. Elle est entrée.</td></tr>
+<tr><td>Retourner / Tomber</td><td class="fr">Il est retourné. Je suis tombé(e).</td></tr>
+<tr><td>Rentrer / Arriver</td><td class="fr">On est rentrés. Elles sont arrivées.</td></tr>
+<tr><td>Mourir / Partir</td><td class="fr">Il est mort. Elle est partie.</td></tr>
+<tr><td class="hl">+ TOUS LES PRONOMINAUX</td><td class="fr">Je me suis levé(e). On s'est amusés.</td></tr>
+</table>
+<div class="tip">Accord : +e (féminin), +s (pluriel), +es (fém. pluriel) : il est parti, elle est parti<b>e</b>, ils sont parti<b>s</b></div>
+<div class="warn">Négation : Je <b>n'ai PAS</b> mangé. Je <b>ne suis PAS</b> venu(e).</div>
+</div>
+</div>
+
+<div class="section sh-purple">
+<div class="section-head" onclick="toggle(this)">L'IMPARFAIT — description, habitude, état <span class="arrow">▶</span></div>
+<div class="section-body">
+<h3>Formation : radical du « nous » au présent + terminaisons</h3>
+<div class="note">parlons → parl- | finissons → finiss- | vendons → vend- | <b>*être = seule exception : ét-</b></div>
+<p style="margin:6px 0;font-size:13px;">Terminaisons : <span class="tag tag-purple">-ais</span> <span class="tag tag-purple">-ais</span> <span class="tag tag-purple">-ait</span> <span class="tag tag-purple">-ions</span> <span class="tag tag-purple">-iez</span> <span class="tag tag-purple">-aient</span></p>
+<table>
+<tr><th>Sujet</th><th>parler</th><th>être*</th><th>avoir</th><th>faire</th></tr>
+<tr><td>je</td><td class="fr">parlais</td><td class="fr">étais</td><td class="fr">avais</td><td class="fr">faisais</td></tr>
+<tr><td>tu</td><td class="fr">parlais</td><td class="fr">étais</td><td class="fr">avais</td><td class="fr">faisais</td></tr>
+<tr><td>il/elle/on</td><td class="fr">parlait</td><td class="fr">était</td><td class="fr">avait</td><td class="fr">faisait</td></tr>
+<tr><td>nous</td><td class="fr">parlions</td><td class="fr">étions</td><td class="fr">avions</td><td class="fr">faisions</td></tr>
+<tr><td>vous</td><td class="fr">parliez</td><td class="fr">étiez</td><td class="fr">aviez</td><td class="fr">faisiez</td></tr>
+<tr><td>ils/elles</td><td class="fr">parlaient</td><td class="fr">étaient</td><td class="fr">avaient</td><td class="fr">faisaient</td></tr>
+</table>
+<h3>Radicaux irréguliers</h3>
+<table>
+<tr><td class="fr">voir → voyais</td><td class="fr">boire → buvais</td><td class="fr">prendre → prenais</td></tr>
+<tr><td class="fr">venir → venais</td><td class="fr">pouvoir → pouvais</td><td class="fr">devoir → devais</td></tr>
+<tr><td class="fr">dire → disais</td><td class="hl">manger → mangeais</td><td class="hl">commencer → commençais</td></tr>
+</table>
+<div class="tip">Prononciation : -ais / -ait / -aient se prononcent de la MÊME façon !</div>
+</div>
+</div>
+
+<div class="section sh-blue">
+<div class="section-head" onclick="toggle(this)">LE FUTUR SIMPLE — action future, formelle <span class="arrow">▶</span></div>
+<div class="section-body">
+<h3>Formation : infinitif + terminaisons (verbes en -re : supprimer le -e)</h3>
+<p style="margin:6px 0;font-size:13px;">Terminaisons : <span class="tag tag-blue">-ai</span> <span class="tag tag-blue">-as</span> <span class="tag tag-blue">-a</span> <span class="tag tag-blue">-ons</span> <span class="tag tag-blue">-ez</span> <span class="tag tag-blue">-ont</span></p>
+<table>
+<tr><th>Sujet</th><th>parler</th><th>finir</th><th>prendre*</th></tr>
+<tr><td>je</td><td class="fr">parlerai</td><td class="fr">finirai</td><td class="fr">prendrai</td></tr>
+<tr><td>tu</td><td class="fr">parleras</td><td class="fr">finiras</td><td class="fr">prendras</td></tr>
+<tr><td>il/elle/on</td><td class="fr">parlera</td><td class="fr">finira</td><td class="fr">prendra</td></tr>
+<tr><td>nous</td><td class="fr">parlerons</td><td class="fr">finirons</td><td class="fr">prendrons</td></tr>
+<tr><td>vous</td><td class="fr">parlerez</td><td class="fr">finirez</td><td class="fr">prendrez</td></tr>
+<tr><td>ils/elles</td><td class="fr">parleront</td><td class="fr">finiront</td><td class="fr">prendront</td></tr>
+</table>
+<h3>Radicaux irréguliers du futur</h3>
+<table>
+<tr><td class="fr">être → ser-</td><td class="fr">avoir → aur-</td><td class="fr">aller → ir-</td><td class="fr">faire → fer-</td></tr>
+<tr><td class="fr">pouvoir → pourr-</td><td class="fr">vouloir → voudr-</td><td class="fr">savoir → saur-</td><td class="fr">devoir → devr-</td></tr>
+<tr><td class="fr">venir → viendr-</td><td class="fr">voir → verr-</td><td class="fr">envoyer → enverr-</td><td class="fr">courir → courr-</td></tr>
+<tr><td class="fr">appeler → appeller-</td><td class="fr">mourir → mourr-</td><td class="fr">recevoir → recevr-</td><td class="fr">payer → paier-</td></tr>
+</table>
+<div class="warn">Après <b>quand / lorsque</b> → OBLIGATOIREMENT le futur simple ! Quand j'arriver<b>ai</b>, je t'appeller<b>ai</b>.</div>
+</div>
+</div>
+
+<div class="section sh-green">
+<div class="section-head" onclick="toggle(this)">LE FUTUR PROCHE — action imminente <span class="arrow">▶</span></div>
+<div class="section-body">
+<h3>Formation : ALLER (présent) + infinitif</h3>
+<div class="conj-grid">
+<span class="person">je</span><span class="form">vais manger</span>
+<span class="person">tu</span><span class="form">vas manger</span>
+<span class="person">il/elle/on</span><span class="form">va manger</span>
+<span class="person">nous</span><span class="form">allons manger</span>
+<span class="person">vous</span><span class="form">allez manger</span>
+<span class="person">ils/elles</span><span class="form">vont manger</span>
+</div>
+<div class="tip">Utilisé pour 90% du futur à l'oral ! Négation : Je <b>ne vais PAS</b> manger.</div>
+<p style="font-size:13px;margin-top:8px;"><span class="hl">vs Futur simple :</span> futur proche = proche, certain, oral | futur simple = lointain, formel, après quand</p>
+</div>
+</div>
+
+<div class="section sh-purple">
+<div class="section-head" onclick="toggle(this)">LE CONDITIONNEL — politesse, souhait, conseil <span class="arrow">▶</span></div>
+<div class="section-body">
+<h3>Formation : radical du FUTUR + terminaisons de l'IMPARFAIT</h3>
+<p style="margin:6px 0;font-size:13px;">Terminaisons : <span class="tag tag-purple">-rais</span> <span class="tag tag-purple">-rais</span> <span class="tag tag-purple">-rait</span> <span class="tag tag-purple">-rions</span> <span class="tag tag-purple">-riez</span> <span class="tag tag-purple">-raient</span></p>
+<table>
+<tr><th>Sujet</th><th>parler</th><th>être</th><th>avoir</th></tr>
+<tr><td>je</td><td class="fr">parlerais</td><td class="fr">serais</td><td class="fr">aurais</td></tr>
+<tr><td>tu</td><td class="fr">parlerais</td><td class="fr">serais</td><td class="fr">aurais</td></tr>
+<tr><td>il/elle/on</td><td class="fr">parlerait</td><td class="fr">serait</td><td class="fr">aurait</td></tr>
+<tr><td>nous</td><td class="fr">parlerions</td><td class="fr">serions</td><td class="fr">aurions</td></tr>
+<tr><td>vous</td><td class="fr">parleriez</td><td class="fr">seriez</td><td class="fr">auriez</td></tr>
+<tr><td>ils/elles</td><td class="fr">parleraient</td><td class="fr">seraient</td><td class="fr">auraient</td></tr>
+</table>
+<h3>Emplois</h3>
+<table>
+<tr><th>Emploi</th><th>Exemple</th></tr>
+<tr><td>Demande polie (vouloir)</td><td class="fr">Je <b>voudrais</b> un croissant, s'il vous plaît.</td></tr>
+<tr><td>Demande polie (pouvoir)</td><td class="fr"><b>Pourriez</b>-vous parler plus fort ?</td></tr>
+<tr><td>Souhait / désir (aimer)</td><td class="fr">J'<b>aimerais</b> aller en France l'année prochaine.</td></tr>
+<tr><td>Souhait + bien (volontiers)</td><td class="fr">Je <b>prendrais</b> bien un café.</td></tr>
+<tr><td>Conseil (devoir)</td><td class="fr">Tu <b>devrais</b> arrêter de fumer.</td></tr>
+<tr><td>Conseil (pouvoir)</td><td class="fr">Nous <b>pourrions</b> nous reposer un peu.</td></tr>
+<tr><td>Conseil (falloir)</td><td class="fr">Il <b>faudrait</b> lui téléphoner.</td></tr>
+<tr><td>Suggestion (faire)</td><td class="fr">Ce <b>serait</b> bien de faire plus de sport.</td></tr>
+<tr><td>Si + imparfait → cond.</td><td class="fr">Si j'avais le temps, j'<b>irais</b> au cinéma.</td></tr>
+</table>
+<h3>Formes courantes</h3>
+<table>
+<tr><td class="fr">je voudrais</td><td class="fr">je pourrais</td><td class="fr">j'aimerais</td><td class="fr">je devrais</td></tr>
+<tr><td class="fr">il faudrait</td><td class="fr">je ferais</td><td class="fr">j'irais</td><td class="fr">ce serait</td></tr>
+</table>
+</div>
+</div>
+
+<div class="section sh-teal">
+<div class="section-head" onclick="toggle(this)">VENIR DE / ÊTRE EN TRAIN DE <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Construction</th><th>Emploi</th><th>Exemple</th></tr>
+<tr><td class="pp">VENIR DE + inf.</td><td>passé récent</td><td class="fr">Je viens de manger.</td></tr>
+<tr><td class="pp">ÊTRE EN TRAIN DE + inf.</td><td>action en cours</td><td class="fr">Je suis en train d'étudier.</td></tr>
+<tr><td class="pp">ÊTRE SUR LE POINT DE</td><td>futur immédiat</td><td class="fr">Je suis sur le point de partir.</td></tr>
+</table>
+</div>
+</div>
+
+</div>
+
+<!-- ==================== TAB 1: PC vs IMP ==================== -->
+<div class="page" id="p1">
+
+<div class="section sh-orange open">
+<div class="section-head" onclick="toggle(this)">PASSÉ COMPOSÉ vs IMPARFAIT <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>IMPARFAIT 🎥 (caméra)</th><th>PASSÉ COMPOSÉ 📸 (photo)</th></tr>
+<tr><td>Description : <span class="fr">Il faisait beau.</span></td><td>Action : <span class="fr">Je suis sorti.</span></td></tr>
+<tr><td>Habitude : <span class="fr">Je mangeais là chaque jour.</span></td><td>Action unique : <span class="fr">J'ai mangé à midi.</span></td></tr>
+<tr><td>État : <span class="fr">Il avait 10 ans.</span></td><td>Événement : <span class="fr">Il a eu un accident.</span></td></tr>
+<tr><td>Émotion : <span class="fr">Elle était triste.</span></td><td>Début/fin : <span class="fr">Il a commencé.</span></td></tr>
+<tr><td>Durée : <span class="fr">Je dormais quand...</span></td><td>Soudain : <span class="fr">...le tél. a sonné.</span></td></tr>
+<tr><td>Politesse : <span class="fr">Je voulais demander...</span></td><td>Succession : <span class="fr">D'abord j'ai mangé, puis j'ai lu.</span></td></tr>
+</table>
+
+<h3>Marqueurs temporels</h3>
+<table>
+<tr><th>IMPARFAIT</th><th>PASSÉ COMPOSÉ</th></tr>
+<tr><td>souvent, toujours, d'habitude</td><td>hier, soudain, tout à coup</td></tr>
+<tr><td>chaque jour/semaine, autrefois</td><td>une fois, ce jour-là, lundi dernier</td></tr>
+<tr><td>avant, à cette époque</td><td>finalement, d'abord...ensuite</td></tr>
+<tr><td>pendant que + imparfait</td><td>quand + P.C. (soudain !)</td></tr>
+</table>
+
+<div class="tip"><b>Clé :</b> Je <b>dormais</b> (imp. – décor) quand le téléphone <b>a sonné</b> (P.C. – action).</div>
+
+<h3>Exemples pratiques</h3>
+<table>
+<tr><td class="fr">Il (pleuvoir) <b>pleuvait</b> quand nous (arriver) <b>sommes arrivés</b>.</td></tr>
+<tr><td class="fr">Tous les soirs, nous (regarder) <b>regardions</b> la télévision.</td></tr>
+<tr><td class="fr">Soudain, le chien (s'enfuir) <b>s'est enfui</b> dans la rue.</td></tr>
+<tr><td class="fr">Il (être) <b>était</b> 16h. Nous (s'installer) <b>nous sommes installés</b> à une table.</td></tr>
+<tr><td class="fr">Tout (aller) <b>allait</b> bien, quand soudain j'(remarquer) <b>ai remarqué</b> que mon sac...</td></tr>
+</table>
+</div>
+</div>
+
+</div>
+
+<!-- ==================== TAB 2: EMAIL ==================== -->
+<div class="page" id="p2">
+
+<div class="section sh-teal open">
+<div class="section-head" onclick="toggle(this)">STRUCTURER UN EMAIL FORMEL <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>#</th><th>Partie</th><th>Expressions</th></tr>
+<tr><td>1</td><td class="hl">Salutation</td><td class="fr">Bonjour, / Bonjour Madame, / Cher Monsieur,</td></tr>
+<tr><td>2</td><td class="hl">Situation</td><td class="fr">Je vous écris car... / Je vous contacte au sujet de... / Suite à...</td></tr>
+<tr><td>3</td><td class="hl">Explication</td><td class="fr">En effet, ... / Il s'agit de... / Je voudrais savoir si...</td></tr>
+<tr><td>4</td><td class="hl">Demande</td><td class="fr">C'est pourquoi je voudrais... / Pourriez-vous...? / Serait-il possible de...?</td></tr>
+<tr><td>5</td><td class="hl">Formule finale</td><td class="fr">Je vous remercie pour votre réponse. / Merci d'avance. / Je reste à votre disposition.</td></tr>
+<tr><td>6</td><td class="hl">Politesse</td><td class="fr">Cordialement, / Bien cordialement, / Salutations distinguées,</td></tr>
+</table>
+
+<h3>Exemple d'email complet</h3>
+<div class="email-box">
+<b>Bonjour,</b><br><br>
+<b>Je vous écris car</b> je viens d'arriver dans votre commune.<br><br>
+<b>En effet,</b> je dois annoncer mon arrivée à l'administration.<br><br>
+<b>Cependant,</b> je ne sais pas quels documents apporter.<br><br>
+<b>C'est pourquoi</b> je voudrais prendre un rendez-vous avec votre service.<br><br>
+<b>Je vous remercie pour votre réponse.</b><br><br>
+<b>Cordialement,</b><br>
+XXXX
+</div>
+
+<h3>Expressions supplémentaires</h3>
+<table>
+<tr><td class="fr">Veuillez trouver ci-joint...</td><td class="ex">pièce jointe</td></tr>
+<tr><td class="fr">Je vous confirme que...</td><td class="ex">confirmation</td></tr>
+<tr><td class="fr">Je suis désolé(e) pour le dérangement.</td><td class="ex">excuses</td></tr>
+<tr><td class="fr">Dans l'attente de votre réponse...</td><td class="ex">attente</td></tr>
+<tr><td class="fr">J'accepte avec plaisir.</td><td class="ex">acceptation</td></tr>
+<tr><td class="fr">Malheureusement, je ne pourrai pas.</td><td class="ex">refus poli</td></tr>
+</table>
+</div>
+</div>
+
+<div class="section sh-orange">
+<div class="section-head" onclick="toggle(this)">MESSAGES INFORMELS / SMS <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Situation</th><th>Expression</th></tr>
+<tr><td>Salutation</td><td class="fr">Salut ! / Coucou ! / Hello !</td></tr>
+<tr><td>Demande</td><td class="fr">Tu peux m'aider ? / Ça te dit de... ? / T'es dispo ?</td></tr>
+<tr><td>Confirmation</td><td class="fr">Ça marche ! / Pas de souci ! / C'est noté !</td></tr>
+<tr><td>Refus</td><td class="fr">Désolé(e), je ne peux pas. / Pas possible.</td></tr>
+<tr><td>Proposition</td><td class="fr">Si tu veux... / On pourrait... / Ça te dit d'aller... ?</td></tr>
+<tr><td>Au revoir</td><td class="fr">À bientôt ! / Bisous ! / À plus ! / Bonne journée !</td></tr>
+</table>
+</div>
+</div>
+
+<div class="section sh-green">
+<div class="section-head" onclick="toggle(this)">CONNECTEURS LOGIQUES / TEMPORELS <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Fonction</th><th>Connecteurs</th></tr>
+<tr><td class="hl">Débuter</td><td class="fr">D'abord, Tout d'abord, En premier lieu, Initialement</td></tr>
+<tr><td class="hl">Succession</td><td class="fr">Ensuite, Puis, Après, Par la suite, De plus, En parallèle</td></tr>
+<tr><td class="hl">Cause</td><td class="fr">C'est pourquoi, Ainsi, En effet, Grâce à, Par conséquent</td></tr>
+<tr><td class="hl">Transition</td><td class="fr">Cependant, Pourtant, Néanmoins, En revanche</td></tr>
+<tr><td class="hl">Clôturer</td><td class="fr">Enfin, Finalement, En conclusion, Pour terminer</td></tr>
+<tr><td class="hl">Cause/raison</td><td class="fr">Car, Parce que, Puisque, Comme</td></tr>
+<tr><td class="hl">Addition</td><td class="fr">En plus, De plus, D'ailleurs, Par ailleurs</td></tr>
+</table>
+<div class="note">Adverbes de fréquence : souvent, rarement, de temps en temps → <b>AVANT</b> le verbe (Je mange <b>souvent</b> là). Avec être : <b>APRÈS</b> (Je suis <b>souvent</b> fatigué).</div>
+</div>
+</div>
+
+</div>
+
+<!-- ==================== TAB 3: OPINION ==================== -->
+<div class="page" id="p3">
+
+<div class="section sh-blue open">
+<div class="section-head" onclick="toggle(this)">EXPRESSION DE L'OPINION <span class="arrow">▶</span></div>
+<div class="section-body">
+<h3>Exprimer son opinion</h3>
+<table>
+<tr><th>Expression</th><th>Exemple</th></tr>
+<tr><td class="fr">Je pense que...</td><td class="fr">Je pense que c'est vrai.</td></tr>
+<tr><td class="fr">Je crois que...</td><td class="fr">Je crois qu'il a raison.</td></tr>
+<tr><td class="fr">À mon avis...</td><td class="fr">À mon avis, c'est bien.</td></tr>
+<tr><td class="fr">Selon moi... / Pour moi...</td><td class="fr">Selon moi, il faut agir.</td></tr>
+<tr><td class="fr">Je trouve que...</td><td class="fr">Je trouve que c'est cher.</td></tr>
+<tr><td class="fr">Il me semble que...</td><td class="fr">Il me semble que oui.</td></tr>
+</table>
+
+<h3>Accord / Désaccord</h3>
+<table>
+<tr><th>Accord ✅</th><th>Désaccord ❌</th></tr>
+<tr><td class="fr">Je suis d'accord.</td><td class="fr">Je ne suis pas d'accord.</td></tr>
+<tr><td class="fr">C'est vrai. / Exactement.</td><td class="fr">Pas du tout. / Absolument pas.</td></tr>
+<tr><td class="fr">Tu as raison. / Tout à fait.</td><td class="fr">Tu as tort. / Je ne pense pas.</td></tr>
+<tr><td class="fr">Effectivement. / Justement.</td><td class="fr">C'est vrai, mais... / Pourtant...</td></tr>
+<tr><td class="fr">Je suis pour.</td><td class="fr">Je suis contre.</td></tr>
+</table>
+
+<h3>Argumenter</h3>
+<table>
+<tr><td class="fr">D'un côté... de l'autre...</td><td class="ex">opposition</td></tr>
+<tr><td class="fr">En ce qui concerne...</td><td class="ex">thème</td></tr>
+<tr><td class="fr">Par exemple... / En fait...</td><td class="ex">illustration</td></tr>
+<tr><td class="fr">Ça dépend de...</td><td class="ex">nuance</td></tr>
+<tr><td class="fr">En résumé / Pour conclure</td><td class="ex">conclusion</td></tr>
+</table>
+</div>
+</div>
+
+</div>
+
+<!-- ==================== TAB 4: PRONOMS ==================== -->
+<div class="page" id="p4">
+
+<div class="section sh-blue open">
+<div class="section-head" onclick="toggle(this)">PRONOMS COD / COI <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Type</th><th>je</th><th>tu</th><th>il/elle</th><th>nous</th><th>vous</th><th>ils/elles</th></tr>
+<tr><td class="hl">COD</td><td>me</td><td>te</td><td class="fr">le/la</td><td>nous</td><td>vous</td><td class="fr">les</td></tr>
+<tr><td class="hl">COI</td><td>me</td><td>te</td><td class="fr">lui</td><td>nous</td><td>vous</td><td class="fr">leur</td></tr>
+</table>
+
+<h3>Place dans la phrase</h3>
+<table>
+<tr><td>Présent</td><td class="fr">Je <b>le</b> vois. Je <b>lui</b> parle.</td></tr>
+<tr><td>Passé composé</td><td class="fr">Je <b>l'</b>ai vu. Je <b>lui</b> ai parlé.</td></tr>
+<tr><td>Futur proche</td><td class="fr">Je vais <b>le</b> voir.</td></tr>
+<tr><td>Négation</td><td class="fr">Je ne <b>le</b> vois <b>pas</b>.</td></tr>
+<tr><td>Impératif (+)</td><td class="fr">Regarde-<b>le</b> ! Donne-<b>moi</b> !</td></tr>
+<tr><td>Impératif (−)</td><td class="fr">Ne <b>le</b> regarde pas ! Ne <b>me</b> donne pas !</td></tr>
+</table>
+<div class="warn">Doubles pronoms : me/te/nous/vous + le/la/les (<span class="fr">Il me le donne</span>). MAIS 3e pers. : le/la + lui/leur (<span class="fr">Je le lui dis</span>).</div>
+</div>
+</div>
+
+<div class="section sh-green">
+<div class="section-head" onclick="toggle(this)">PRONOMS EN & Y <span class="arrow">▶</span></div>
+<div class="section-body">
+<h3>EN = remplace de / du / de la / des</h3>
+<table>
+<tr><th>Emploi</th><th>Exemple</th></tr>
+<tr><td>Quantité (du/de la/des)</td><td class="fr">Tu veux du café ? → Oui, j'<b>en</b> veux.</td></tr>
+<tr><td>Quantité + nombre</td><td class="fr">Tu as 3 chats ? → Oui, j'<b>en</b> ai trois.</td></tr>
+<tr><td>de + lieu (provenance)</td><td class="fr">Tu reviens de Paris ? → J'<b>en</b> reviens.</td></tr>
+<tr><td>de + verbe</td><td class="fr">Tu as besoin de ça ? → J'<b>en</b> ai besoin.</td></tr>
+<tr><td>Impératif</td><td class="fr">Prends-<b>en</b> ! / Manges-<b>en</b> !</td></tr>
+</table>
+
+<h3>Y = remplace à / au / aux + lieu/chose</h3>
+<table>
+<tr><th>Emploi</th><th>Exemple</th></tr>
+<tr><td>à + lieu</td><td class="fr">Tu vas à Paris ? → Oui, j'<b>y</b> vais.</td></tr>
+<tr><td>à + chose</td><td class="fr">Tu penses à l'examen ? → J'<b>y</b> pense.</td></tr>
+<tr><td>chez / dans / sur</td><td class="fr">Il va chez Paul ? → Il <b>y</b> va.</td></tr>
+<tr><td>il y a</td><td class="fr">Il <b>y</b> a un problème.</td></tr>
+<tr><td>Impératif</td><td class="fr">Vas-<b>y</b> ! / N'<b>y</b> va pas !</td></tr>
+</table>
+<div class="tip">Place : AVANT le verbe. J'<b>en</b> veux. J'<b>y</b> vais. Je vais <b>en</b> acheter. Je vais <b>y</b> aller.</div>
+</div>
+</div>
+
+<div class="section sh-purple">
+<div class="section-head" onclick="toggle(this)">PRONOMS RELATIFS qui / que / où / dont <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Pronom</th><th>Fonction</th><th>Exemple</th></tr>
+<tr><td class="pp">qui</td><td>sujet</td><td class="fr">L'homme <b>qui</b> parle.</td></tr>
+<tr><td class="pp">que</td><td>complément d'objet</td><td class="fr">Le livre <b>que</b> je lis.</td></tr>
+<tr><td class="pp">où</td><td>lieu / temps</td><td class="fr">La ville <b>où</b> j'habite.</td></tr>
+<tr><td class="pp">dont</td><td>remplace « de »</td><td class="fr">Le film <b>dont</b> je parle.</td></tr>
+<tr><td class="pp">ce qui</td><td>« ce qui » = sujet</td><td class="fr"><b>Ce qui</b> m'intéresse...</td></tr>
+<tr><td class="pp">ce que</td><td>« ce que » = objet</td><td class="fr"><b>Ce que</b> je veux...</td></tr>
+</table>
+<div class="note"><b>dont</b> = remplace « de » : avoir besoin <b>de</b> ce livre → le livre <b>dont</b> j'ai besoin.</div>
+</div>
+</div>
+
+</div>
+
+<!-- ==================== TAB 5: AUTRES ==================== -->
+<div class="page" id="p5">
+
+<div class="section sh-red open">
+<div class="section-head" onclick="toggle(this)">LA NÉGATION <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Forme</th><th>Sens</th><th>Exemple</th><th>Au P.C.</th></tr>
+<tr><td class="fr">ne...pas</td><td>négation</td><td class="fr">Je ne sais pas.</td><td class="fr">Je n'ai pas vu.</td></tr>
+<tr><td class="fr">ne...jamais</td><td>jamais</td><td class="fr">Je ne fume jamais.</td><td class="fr">Je n'ai jamais vu.</td></tr>
+<tr><td class="fr">ne...rien</td><td>rien</td><td class="fr">Il ne fait rien.</td><td class="fr">Je n'ai rien vu.</td></tr>
+<tr><td class="fr">ne...personne</td><td>personne</td><td class="fr">Je ne connais personne.</td><td class="hl">Je n'ai vu personne. ⚠️</td></tr>
+<tr><td class="fr">ne...plus</td><td>plus maintenant</td><td class="fr">Il ne travaille plus.</td><td class="fr">Je n'ai plus vu.</td></tr>
+<tr><td class="fr">ne...que</td><td>seulement</td><td class="fr">Je n'ai que 10 CHF.</td><td></td></tr>
+<tr><td class="fr">ne...aucun(e)</td><td>zéro</td><td class="fr">Je n'ai aucune idée.</td><td></td></tr>
+<tr><td class="fr">ne...ni...ni</td><td>ni l'un ni l'autre</td><td class="fr">Je ne bois ni café ni thé.</td><td></td></tr>
+</table>
+<div class="warn"><b>personne</b> se place APRÈS le participe passé ! Comme sujet : <b>Rien</b> ne marche. <b>Personne</b> ne sait. Oral familier : sans « ne » → Je sais pas.</div>
+</div>
+</div>
+
+<div class="section sh-green">
+<div class="section-head" onclick="toggle(this)">L'IMPÉRATIF <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th></th><th>Affirmatif</th><th>Négatif</th></tr>
+<tr><td>tu (parler)</td><td class="fr">Parle !</td><td class="fr">Ne parle pas !</td></tr>
+<tr><td>nous</td><td class="fr">Parlons !</td><td class="fr">Ne parlons pas !</td></tr>
+<tr><td>vous</td><td class="fr">Parlez !</td><td class="fr">Ne parlez pas !</td></tr>
+<tr><td>être</td><td class="fr">Sois / Soyons / Soyez</td><td class="fr">Ne sois pas triste !</td></tr>
+<tr><td>avoir</td><td class="fr">Aie / Ayons / Ayez</td><td class="fr">N'aie pas peur !</td></tr>
+<tr><td>+ pronom</td><td class="fr">Regarde-le ! Donne-moi !</td><td class="fr">Ne le regarde pas !</td></tr>
+</table>
+<div class="note">Verbes en -ER (tu) : on supprime le -s ! (tu parles → <b>Parle !</b>) MAIS : <b>Vas-y !</b> (on garde le -s devant y/en)</div>
+</div>
+</div>
+
+<div class="section sh-blue">
+<div class="section-head" onclick="toggle(this)">LES PRÉPOSITIONS DE LIEU <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Préposition</th><th>Emploi</th><th>Exemple</th></tr>
+<tr><td class="fr">à</td><td>ville</td><td class="fr">Je vais à Genève / à Lausanne</td></tr>
+<tr><td class="fr">en</td><td>pays féminin / continent</td><td class="fr">en Suisse / en France / en Europe</td></tr>
+<tr><td class="fr">au</td><td>pays masculin</td><td class="fr">au Portugal / au Japon / au Maroc</td></tr>
+<tr><td class="fr">aux</td><td>pays pluriel</td><td class="fr">aux États-Unis / aux Pays-Bas</td></tr>
+<tr><td class="fr">à la / au</td><td>lieu (f. / m.)</td><td class="fr">à la gare / au bureau / à l'école</td></tr>
+<tr><td class="fr">chez</td><td>personne</td><td class="fr">chez mon ami / chez le médecin</td></tr>
+</table>
+<div class="note">Provenance : <b>de</b> + ville, <b>de</b> + pays fém., <b>du</b> + pays masc., <b>des</b> + pays pluriel.</div>
+</div>
+</div>
+
+<div class="section sh-orange">
+<div class="section-head" onclick="toggle(this)">LA COMPARAISON <span class="arrow">▶</span></div>
+<div class="section-body">
+<table>
+<tr><th>Type</th><th>Structure</th><th>Exemple</th></tr>
+<tr><td>Supériorité (qualité)</td><td class="fr">plus + adj + que</td><td class="fr">Il est plus grand que moi.</td></tr>
+<tr><td>Infériorité (qualité)</td><td class="fr">moins + adj + que</td><td class="fr">C'est moins cher.</td></tr>
+<tr><td>Égalité (qualité)</td><td class="fr">aussi + adj + que</td><td class="fr">Elle est aussi belle que toi.</td></tr>
+<tr><td>Supériorité (quantité)</td><td class="fr">plus de + nom + que</td><td class="fr">J'ai plus de temps que toi.</td></tr>
+<tr><td>Égalité (quantité)</td><td class="fr">autant de + nom + que</td><td class="fr">J'ai autant d'amis.</td></tr>
+</table>
+<div class="warn">JAMAIS : plus bon / plus bien ! Toujours : <b>bon → meilleur → le meilleur</b> | <b>bien → mieux → le mieux</b> | <b>mauvais → pire → le pire</b></div>
+</div>
+</div>
+
+</div>
+
+<script>
+function show(n) {
+  document.querySelectorAll('.page').forEach((p,i) => p.classList.toggle('active', i===n));
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===n));
+}
+function toggle(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
